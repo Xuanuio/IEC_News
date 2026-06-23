@@ -4,6 +4,7 @@ import hashlib
 import html
 import json
 import re
+import unicodedata
 import warnings
 from datetime import datetime
 from pathlib import Path
@@ -39,6 +40,24 @@ def clean_text(value: Any) -> str:
         text = BeautifulSoup(str(value), "html.parser").get_text(" ", strip=True)
     text = html.unescape(text)
     text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _country_key(country: str) -> str:
+    text = clean_text(country).lower()
+    text = unicodedata.normalize("NFD", text)
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "", text)
+
+
+def is_vietnam_country(country: str) -> bool:
+    return _country_key(country) in {"vietnam", "vn"}
+
+
+def normalize_country_name(country: str) -> str:
+    text = clean_text(country)
+    if is_vietnam_country(text):
+        return "Việt Nam"
     return text
 
 

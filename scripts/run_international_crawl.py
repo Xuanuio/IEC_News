@@ -71,7 +71,7 @@ def parse_args():
         "--update",
         action="store_true",
         help=(
-            "Crawl cả KHCN và Startup từ ngày cuối cùng gần nhất đến hôm nay, "
+            "Crawl theo --topic từ ngày cuối cùng gần nhất đến hôm nay, "
             "ghi vào chung 1 file Excel cập nhật (international_news_update.xlsx)."
         ),
     )
@@ -104,24 +104,31 @@ def main() -> None:
 
         to_date = today
         logging.info(
-            "[UPDATE] Crawl cả KHCN + Startup từ %s đến %s",
+            "[UPDATE] Crawl từ %s đến %s | topic=%s",
             from_date.isoformat(),
             to_date.isoformat(),
+            args.topic,
         )
 
-        khcn_rows = crawl_international_news(
-            from_date=from_date,
-            to_date=to_date,
-            max_items_per_source=args.max_items_per_source,
-            ignore_seen=args.ignore_seen,
-        )
-        startup_rows = crawl_startup_news(
-            from_date=from_date,
-            to_date=to_date,
-            max_items_per_source=args.max_items_per_source,
-            ignore_seen=args.ignore_seen,
-            source_filters=parse_source_filter(args.source_filter),
-        )
+        khcn_rows = []
+        startup_rows = []
+
+        if args.topic in ["all", "khcn"]:
+            khcn_rows = crawl_international_news(
+                from_date=from_date,
+                to_date=to_date,
+                max_items_per_source=args.max_items_per_source,
+                ignore_seen=args.ignore_seen,
+            )
+
+        if args.topic in ["all", "startup"]:
+            startup_rows = crawl_startup_news(
+                from_date=from_date,
+                to_date=to_date,
+                max_items_per_source=args.max_items_per_source,
+                ignore_seen=args.ignore_seen,
+                source_filters=parse_source_filter(args.source_filter),
+            )
 
         combined_path = export_combined_news_to_excel(khcn_rows, startup_rows, today)
 

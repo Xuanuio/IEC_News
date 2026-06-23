@@ -21,7 +21,7 @@ run_daily.ps1
 - `crawl/startup_classifier.py`: phân loại loại bài, lĩnh vực, giai đoạn gọi vốn, số tiền và nhà đầu tư bằng keyword/regex.
 - `crawl/excel_exporter.py`: xuất Excel KHCN.
 - `crawl/startup_excel_exporter.py`: xuất Excel Startup.
-- `crawl/combined_excel_exporter.py`: cập nhật workbook tổng hợp có hai sheet.
+- `crawl/combined_excel_exporter.py`: cập nhật workbook tổng hợp một sheet, migrate format cũ, dedupe và lọc quota tin nước ngoài.
 - `crawl/utils.py`: chuẩn hóa URL, parse ngày, quản lý thư mục và file seen URLs.
 
 ## Chống trùng
@@ -51,6 +51,8 @@ Các file Excel được tạo bằng `openpyxl`, có:
 - wrap text
 - freeze hàng tiêu đề
 - auto filter
+
+File `data/exports/international_news_update.xlsx` dùng sheet `Tin tức tổng hợp`, gom KHCN và Startup trong cùng một bảng. Nếu gặp file cũ có sheet `KHCN quốc tế` và `Startup`, exporter sẽ đọc hai sheet cũ, chuẩn hóa về schema mới, dedupe rồi lưu lại workbook chỉ còn sheet tổng hợp.
 
 ## Thêm nguồn mới
 

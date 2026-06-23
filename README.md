@@ -8,7 +8,8 @@ Python crawler tự động thu thập tin KHCN quốc tế và tin Startup / Kh
 - Chọn nhóm tin bằng `--topic all|khcn|startup`.
 - Chống trùng URL bằng `data/master/international_seen_urls.json`.
 - Xuất Excel vào `data/exports/`.
-- Hỗ trợ file tổng hợp cập nhật liên tục bằng `--update`.
+- Hỗ trợ file tổng hợp cập nhật liên tục bằng `--update`, gom KHCN và Startup trong một sheet.
+- Giới hạn số tin nước ngoài trong file update theo từng quốc gia/ngày, giữ toàn bộ tin Việt Nam.
 - Không để lỗi một nguồn làm dừng toàn bộ chương trình.
 - Tối ưu chạy trên Windows PowerShell với UTF-8.
 
@@ -51,6 +52,8 @@ data/exports/international_khcn_YYYY-MM-DD.xlsx
 data/exports/international_startup_YYYY-MM-DD.xlsx
 data/exports/international_news_update.xlsx
 ```
+
+`international_news_update.xlsx` dùng sheet `Tin tức tổng hợp`, có cột `Tag` để phân biệt `KHCN` và `Startup`.
 
 ## Nguồn Startup
 

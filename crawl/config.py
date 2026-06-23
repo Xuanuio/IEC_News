@@ -12,6 +12,9 @@ class NewsSource:
     page_urls: List[str]
 
 
+MAX_FOREIGN_NEWS_PER_COUNTRY_PER_DAY = 2
+
+
 INTERNATIONAL_SOURCES = [
     NewsSource(
         name="VN Express",

@@ -48,10 +48,11 @@ File đầu ra:
 data/exports/international_news_update.xlsx
 ```
 
-File có hai sheet:
+File có một sheet:
 
-- `KHCN quốc tế`
-- `Startup`
+- `Tin tức tổng hợp`
+
+Sheet này chứa cả KHCN và Startup, phân biệt bằng cột `Tag`.
 
 ## Chống trùng URL
 
